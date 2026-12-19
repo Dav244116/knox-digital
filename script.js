@@ -228,11 +228,13 @@ signOutButton.addEventListener("click", async () => {
 
 auth.onAuthStateChanged(user => {
   authOpenButtons.forEach(button => { button.hidden = Boolean(user); });
+  if (user) closeAuth();
   signOutButton.hidden = !user;
   if (user) {
     authDescription.textContent = "Signed in as " + (user.displayName || user.email);
     showAuthStatus("Your KNOX DIGITAL account is active.");
   } else {
     authDescription.textContent = "Sign in to access your account.";
+    openAuth("signup");
   }
 });
