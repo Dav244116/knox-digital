@@ -85,3 +85,64 @@ contactForm.addEventListener("submit", event => {
 
   window.open(whatsappURL, "_blank", "noopener,noreferrer");
 });
+
+
+// Account modal: interface only until a secure authentication provider is connected.
+const authOverlay = document.getElementById("authOverlay");
+const authClose = document.getElementById("authClose");
+const authTitle = document.getElementById("authTitle");
+const authDescription = document.getElementById("authDescription");
+const signInForm = document.getElementById("signInForm");
+const signUpForm = document.getElementById("signUpForm");
+const authTabs = document.querySelectorAll("[data-auth-tab]");
+
+function setAuthMode(mode) {
+  const isSignup = mode === "signup";
+  signInForm.hidden = isSignup;
+  signUpForm.hidden = !isSignup;
+  authTitle.textContent = isSignup ? "Create your account." : "Welcome back.";
+  authDescription.textContent = isSignup
+    ? "Join KNOX DIGITAL and create your account."
+    : "Sign in to access your account.";
+  authTabs.forEach(tab => tab.classList.toggle("active", tab.dataset.authTab === mode));
+}
+
+function openAuth(mode) {
+  setAuthMode(mode);
+  authOverlay.classList.add("open");
+  authOverlay.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeAuth() {
+  authOverlay.classList.remove("open");
+  authOverlay.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-open-auth]").forEach(button => {
+  button.addEventListener("click", () => openAuth(button.dataset.openAuth));
+});
+authTabs.forEach(tab => tab.addEventListener("click", () => setAuthMode(tab.dataset.authTab)));
+authClose.addEventListener("click", closeAuth);
+authOverlay.addEventListener("click", event => {
+  if (event.target === authOverlay) closeAuth();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && authOverlay.classList.contains("open")) closeAuth();
+});
+
+signInForm.addEventListener("submit", event => {
+  event.preventDefault();
+  alert("Secure sign-in is not connected yet. Please do not enter a real password until account setup is complete.");
+});
+signUpForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const password = document.getElementById("signUpPassword").value;
+  const confirmation = document.getElementById("confirmPassword").value;
+  if (password !== confirmation) {
+    alert("The passwords do not match.");
+    return;
+  }
+  alert("Secure registration is not connected yet. Please do not enter a real password until account setup is complete.");
+});
