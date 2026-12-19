@@ -4,8 +4,8 @@
 // =====================================
 
 const CONFIG = {
-  whatsappNumber: "234XXXXXXXXXX",
-  email: "your-email@example.com"
+  whatsappNumber: "2348155033420",
+  email: "knoxthegreat44@gmail.com"
 };
 
 // Navigation menu
@@ -19,7 +19,7 @@ menuToggle.addEventListener("click", () => {
     : "☰";
 });
 
-// Close menu after selecting a link
+// Close mobile menu after clicking a link
 navigation.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => {
     navigation.classList.remove("active");
@@ -52,11 +52,6 @@ contactForm.addEventListener("submit", function(event) {
 
   if (!/^\S+@\S+\.\S+$/.test(email)) {
     alert("Please enter a valid email address.");
-    return;
-  }
-
-  if (!/^234\d{10}$/.test(CONFIG.whatsappNumber)) {
-    alert("The website owner needs to configure the WhatsApp number first.");
     return;
   }
 
