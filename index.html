@@ -25,6 +25,7 @@
     <a href="#contact" class="nav-button">Let's Talk ↗</a>
     <button class="auth-nav-button" type="button" data-open-auth="signin">Sign In</button>
     <button class="auth-nav-button auth-register-button" type="button" data-open-auth="signup">Create Account</button>
+    <button class="auth-nav-button" id="signOutButton" type="button" hidden>Sign Out</button>
   </nav>
 </header>
 
@@ -58,7 +59,7 @@
       <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again" required>
       <button class="btn primary auth-submit" type="submit">Create Account ↗</button>
     </form>
-    <p class="auth-security-note">Secure account access will be connected before registration is enabled.</p>
+    <p class="auth-security-note" id="authStatus" role="status" aria-live="polite">Create an account or sign in securely.</p>
   </section>
 </div>
 
@@ -249,6 +250,8 @@
   </div>
 </footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
