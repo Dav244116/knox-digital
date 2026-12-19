@@ -23,8 +23,44 @@
     <a href="#services">Services</a>
     <a href="#projects">Projects</a>
     <a href="#contact" class="nav-button">Let's Talk ↗</a>
+    <button class="auth-nav-button" type="button" data-open-auth="signin">Sign In</button>
+    <button class="auth-nav-button auth-register-button" type="button" data-open-auth="signup">Create Account</button>
   </nav>
 </header>
+
+
+<div class="auth-overlay" id="authOverlay" aria-hidden="true">
+  <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" id="authClose" type="button" aria-label="Close">×</button>
+    <div class="auth-brand">KNOX<span> DIGITAL.</span></div>
+    <p class="auth-kicker">YOUR DIGITAL SPACE</p>
+    <h2 id="authTitle">Welcome back.</h2>
+    <p class="auth-description" id="authDescription">Sign in to access your account.</p>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-auth-tab="signin">Sign In</button>
+      <button type="button" class="auth-tab" data-auth-tab="signup">Create Account</button>
+    </div>
+    <form class="auth-form" id="signInForm">
+      <label for="signInEmail">Email address</label>
+      <input id="signInEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="signInPassword">Password</label>
+      <input id="signInPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      <button class="btn primary auth-submit" type="submit">Sign In ↗</button>
+    </form>
+    <form class="auth-form" id="signUpForm" hidden>
+      <label for="signUpName">Full name</label>
+      <input id="signUpName" type="text" autocomplete="name" placeholder="Your full name" required>
+      <label for="signUpEmail">Email address</label>
+      <input id="signUpEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="signUpPassword">Create password</label>
+      <input id="signUpPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again" required>
+      <button class="btn primary auth-submit" type="submit">Create Account ↗</button>
+    </form>
+    <p class="auth-security-note">Secure account access will be connected before registration is enabled.</p>
+  </section>
+</div>
 
 <main>
 <section class="hero" id="home">
