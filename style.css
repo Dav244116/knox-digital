@@ -676,3 +676,70 @@ body { background: var(--bg); }
   .header nav .auth-nav-button { text-align: center; }
   .auth-panel { padding: 30px 23px; }
 }
+
+
+/* ===== FINAL KNOX DIGITAL: BLACK + ELECTRIC BLUE / HIGH-RES MOTION ===== */
+:root {
+  --bg: #030712;
+  --surface: #081426;
+  --blue: #078bff;
+  --light-blue: #8fd0ff;
+  --white: #f5faff;
+  --muted: #9aacc2;
+  --border: rgba(92,181,255,.18);
+}
+body, .header, .header.scrolled { background-color: #030712; }
+.about, .projects { background: #050d1b; }
+.header nav { gap: 22px; }
+.header nav a:hover { color: var(--light-blue); }
+.auth-overlay {
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(0,130,255,.20), transparent 42%),
+    radial-gradient(ellipse at 85% 82%, rgba(0,75,190,.20), transparent 45%),
+    rgba(1,5,14,.94);
+}
+.auth-panel {
+  background: linear-gradient(145deg, rgba(8,25,48,.98), rgba(3,9,22,.99));
+  border: 1px solid rgba(60,166,255,.38);
+  box-shadow: 0 30px 110px rgba(0,0,0,.7), 0 0 70px rgba(0,126,255,.2);
+  animation: authPanelIn .75s cubic-bezier(.16,1,.3,1) both;
+}
+.auth-brand span, .auth-kicker, .auth-close { color: var(--light-blue); }
+.auth-tabs { background: #030a16; }
+.auth-tab.active { background: linear-gradient(100deg,#075db5,#087fe8); color:#fff; }
+.auth-form input { background:#030a16; border-color:rgba(95,177,255,.25); }
+.auth-form input:focus { border-color:#168cff; box-shadow:0 0 0 3px rgba(22,140,255,.18),0 0 24px rgba(22,140,255,.12); }
+.auth-submit { background:linear-gradient(105deg,#0068ce,#159bff); }
+.auth-submit:hover { box-shadow:0 8px 30px rgba(0,132,255,.35); }
+.auth-nav-button { border-color:rgba(90,177,255,.4); }
+.auth-register-button { background:linear-gradient(105deg,#0068ce,#159bff); }
+.hero { background-color:#030712; }
+.hero::after {
+  content:"";
+  position:absolute; inset:-20%;
+  z-index:-1; pointer-events:none;
+  background: conic-gradient(from 0deg at 70% 45%, transparent 0deg, rgba(0,115,255,.09) 65deg, transparent 130deg, rgba(0,115,255,.06) 220deg, transparent 300deg);
+  animation: ambientTurn 28s linear infinite;
+}
+.hero-core {
+  border-color:rgba(58,166,255,.75);
+  background:radial-gradient(circle at 35% 25%,#153d68,#061326 68%);
+  box-shadow:0 0 85px rgba(0,125,255,.3), inset 0 0 38px rgba(100,190,255,.12);
+}
+.orbit { border-color:rgba(60,166,255,.3); }
+.floating-card { background:rgba(5,19,38,.92); border-color:rgba(70,170,255,.4); backdrop-filter:blur(12px); }
+.hero h1 span, h2 span { text-shadow:0 0 28px rgba(0,132,255,.22); }
+.service-card:hover, .project-card:hover { border-color:#168cff; box-shadow:0 18px 55px rgba(0,105,220,.16); }
+@keyframes authPanelIn {
+  from { opacity:0; transform:translateY(24px) scale(.97); filter:blur(8px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@keyframes ambientTurn { to { transform:rotate(360deg); } }
+@media (min-width: 1920px) {
+  body { font-size:18px; }
+  .auth-panel { transform:scale(1.08); }
+  .hero-visual { transform:scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-panel, .hero::after { animation:none !important; }
+}
